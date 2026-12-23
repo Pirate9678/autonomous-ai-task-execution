@@ -17,3 +17,9 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Editors / test artefacts
+.vscode/
+.idea/
+*.swp
+.pytest_cache/
