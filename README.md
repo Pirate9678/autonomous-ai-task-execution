@@ -15,6 +15,19 @@ The architecture has two cooperating halves:
    AI-enrich → load. Runs standalone for local development and is invoked
    by n8n's Execute Command node in production.
 
+## Contents
+
+- [Architecture & data flow](#architecture--data-flow)
+- [Repository structure](#repository-structure)
+- [Quick start (run the pipeline locally)](#quick-start-run-the-pipeline-locally)
+- [Running against a database](#running-against-a-database)
+- [Sample run output](#sample-run-output)
+- [Performance & scaling](#performance--scaling)
+- [Importing the workflow into n8n](#importing-the-workflow-into-n8n)
+- [EC2 deployment (summary)](#ec2-deployment-summary)
+- [Customising the prompts](#customising-the-prompts)
+- [Tech stack](#tech-stack)
+
 ## Architecture & data flow
 
 ```mermaid
