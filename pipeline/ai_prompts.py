@@ -134,6 +134,7 @@ _URGENT_HINTS = ("outage", "down", "charged twice", "double charge", "unauthoris
 # per record at scale. Keywords contain no regex metacharacters, but
 # re.escape keeps this correct if one is added later.
 def _group_re(keywords):
+    """Compile keywords into one alternation regex, escaping each term."""
     return re.compile("|".join(re.escape(k) for k in keywords))
 
 _BILLING_RE = _group_re(_BILLING)
