@@ -170,6 +170,7 @@ def append_run_log_db(conn, table, stats):
 
 
 def count_rows(conn, table):
+    """Return the number of rows currently in `table`."""
     return conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
 
 
