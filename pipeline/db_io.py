@@ -82,6 +82,7 @@ def connect(db_path, pragmas=True):
 
 
 def create_raw_table(conn, table=DEFAULT_INPUT_TABLE):
+    """Create the raw input table if it does not already exist."""
     conn.execute(
         f"CREATE TABLE IF NOT EXISTS {table} ("
         "ticket_id TEXT, subject TEXT, description TEXT, "
