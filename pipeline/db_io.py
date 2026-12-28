@@ -106,6 +106,7 @@ def create_report_table(conn, table=DEFAULT_REPORT_TABLE):
 
 
 def create_log_table(conn, table=DEFAULT_LOG_TABLE):
+    """Create the run-log table if it does not already exist."""
     conn.execute(
         f"CREATE TABLE IF NOT EXISTS {table} ("
         "run_timestamp_utc TEXT, input_file TEXT, records_in INTEGER, "
