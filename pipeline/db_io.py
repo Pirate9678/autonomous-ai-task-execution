@@ -117,7 +117,12 @@ def create_log_table(conn, table=DEFAULT_LOG_TABLE):
 
 
 def load_csv(conn, csv_path, table=DEFAULT_INPUT_TABLE, batch_size=20000):
-    """Bulk-load a raw CSV into `table`. Returns the row count loaded."""
+    """Bulk-load a raw CSV into `table`. Returns the row count loaded.
+
+    Existing rows in `table` are cleared first, and rows are inserted
+    in batches of `batch_size` so large files are not held in memory.
+    The file is read as UTF-8 with an optional BOM (utf-8-sig).
+    """
     create_raw_table(conn, table)
     conn.execute(f"DELETE FROM {table}")
     placeholders = ", ".join("?" * len(RAW_FIELDS))
