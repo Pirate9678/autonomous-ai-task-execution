@@ -149,7 +149,11 @@ def load_csv(conn, csv_path, table=DEFAULT_INPUT_TABLE, batch_size=20000):
 def iter_db_records(conn, table, batch_size, stats):
     """Yield batches of raw record dicts from `table`, in rowid order
     (insertion order — the same order the CSV rows were loaded in).
-    Malformed rows cannot occur here: the table only holds TEXT."""
+    Malformed rows cannot occur here: the table only holds TEXT.
+
+    Each batch holds at most `batch_size` dicts keyed by RAW_FIELDS;
+    `stats` is accepted for symmetry with the CSV reader.
+    """
     cols = ", ".join(RAW_FIELDS)
     cursor = conn.execute(f"SELECT {cols} FROM {table} ORDER BY rowid")
     while True:
