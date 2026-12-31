@@ -164,7 +164,12 @@ def iter_db_records(conn, table, batch_size, stats):
 
 
 def write_report_batch(conn, table, rows):
-    """Insert one enriched batch. Caller owns the transaction."""
+    """Insert one enriched batch. Caller owns the transaction.
+
+    Rows are dicts keyed by REPORT_FIELDS; missing keys insert NULL
+    via ``r.get``. Nothing is committed here, so a failed batch can
+    be rolled back with the rest of the run.
+    """
     placeholders = ", ".join("?" * len(REPORT_FIELDS))
     sql = (f"INSERT INTO {table} ({', '.join(REPORT_FIELDS)}) "
            f"VALUES ({placeholders})")
