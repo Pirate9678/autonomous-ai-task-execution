@@ -177,6 +177,13 @@ def write_report_batch(conn, table, rows):
 
 
 def append_run_log_db(conn, table, stats):
+    """Append one run-stats row to the log table and commit.
+
+    The log table is created first if needed. Values come from
+    `stats` keyed by LOG_FIELDS; missing keys insert NULL. Unlike
+    write_report_batch(), this commits itself, so the run record
+    survives even if later work rolls back.
+    """
     create_log_table(conn, table)
     placeholders = ", ".join("?" * len(LOG_FIELDS))
     sql = (f"INSERT INTO {table} ({', '.join(LOG_FIELDS)}) "
